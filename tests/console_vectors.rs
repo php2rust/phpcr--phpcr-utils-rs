@@ -3,8 +3,11 @@
 //!
 //! Upstream: none
 
+use std::sync::Arc;
+
 use php_value::vectors::decode;
 use php_value::{Thrown, Value};
+use php2rust_phpcr_utils::console::application;
 use php2rust_phpcr_utils::console::command::{
     NodeDumpCommand, NodeMoveCommand, NodeRemoveCommand, NodeTouchCommand, NodeTypeListCommand,
     NodeTypeRegisterCommand, NodesUpdateCommand, WorkspaceCreateCommand, WorkspaceDeleteCommand,
@@ -14,6 +17,7 @@ use php2rust_phpcr_utils::console::command::{
 use php2rust_phpcr_utils::console::helper::{DumperOptions, PhpcrConsoleDumperHelper};
 use serde_json::{Value as Json, json};
 use symfony_console::command::command::Command;
+use symfony_console::helper::helper_set::HelperSet;
 use symfony_console::output::output::BufferedOutput;
 
 use crate::tree_support::{root, start};
@@ -138,4 +142,18 @@ fn a_dump_shows_the_paths_of_references() {
     let dump = dump(&json!("a"), &options, 0).unwrap();
     let dump = dump.as_string().unwrap().to_string_lossy();
     assert_eq!(dump.matches("- path: /target\n").count(), 3, "{dump}");
+}
+
+/// `bin/phpcr` has all commands but `phpcr:workspace:list`.
+#[test]
+fn the_program_has_the_commands() {
+    let mut application = application(Arc::new(HelperSet::default())).unwrap();
+    for command in commands() {
+        let name = command.get_name().unwrap();
+        assert_eq!(
+            application.has(name).unwrap(),
+            name != "phpcr:workspace:list",
+            "{name}"
+        );
+    }
 }

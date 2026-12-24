@@ -283,6 +283,17 @@ fn to_uri(value: Value, src_type: i64) -> Result<Value, Thrown> {
             uri.extend(rawurlencode(name.as_bytes()));
             Ok(Value::string(uri))
         }
+        // PHP makes a string of these values when it adds `./`.
+        PropertyType::PATH
+            if matches!(
+                value,
+                Value::Null | Value::Bool(_) | Value::Int(_) | Value::Float(_)
+            ) =>
+        {
+            let mut uri = b"./".to_vec();
+            uri.extend(rawurlencode(to_string(&value)?.as_bytes()));
+            Ok(Value::string(uri))
+        }
         PropertyType::PATH => {
             let path = string_argument(&value, "rawurlencode", 1, "string")?.as_bytes();
             let mut uri = match path.first() {

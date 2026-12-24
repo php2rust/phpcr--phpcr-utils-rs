@@ -141,6 +141,8 @@ pub trait BaseSqlGenerator: fmt::Debug + Send + Sync {
             Value::String(text) => {
                 return Ok(format!("'{}'", text.to_string_lossy().replace('\'', "''")));
             }
+            // `str_replace()` gives an array, which is this text in PHP.
+            Value::Array(_) => return Ok("'Array'".to_owned()),
             Value::Int(_) => "LONG",
             Value::Float(_) => "DOUBLE",
             value if dates::date_time(value).is_some() => "DATE",

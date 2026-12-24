@@ -399,6 +399,7 @@ fn testConvertNewNode() {
     node.expect_is_new().never();
     // The mock of PHPUnit gives `false`.
     node.expect_is_node_type().returning(|_| Ok(false));
+    node.expect_get_path().returning(|| Ok(String::new()));
     throws::<ValueFormatException>(convert(
         &node_value(Arc::new(node)),
         PropertyType::STRING,
@@ -414,6 +415,7 @@ fn testConvertNonRefNode() {
         .times(1)
         .withf(|name| name == "mix:referenceable")
         .returning(|_| Ok(false));
+    node.expect_get_path().returning(|| Ok(String::new()));
     throws::<ValueFormatException>(convert(
         &node_value(Arc::new(node)),
         PropertyType::STRING,

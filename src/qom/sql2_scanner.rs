@@ -21,7 +21,7 @@ impl Sql2Scanner {
     ///
     /// `InvalidQueryException` for a string without an end, and for quotes
     /// that are not in pairs. Also for a `[` without a `]`, where upstream
-    /// never stops.
+    /// never stops, but not if this `[` is the first character.
     pub fn new(sql2: &str) -> Result<Self, Thrown> {
         Ok(Self {
             sql2: sql2.to_owned(),
@@ -120,13 +120,21 @@ fn scan(sql2: &str) -> Result<Vec<String>, Thrown> {
             if !current.is_empty() {
                 tokens.push(current.clone());
             }
-            let content = sql2[index + 1..].split_once(']').ok_or_else(|| {
-                InvalidQueryException::thrown(format!(
-                    "Syntax error: unterminated bracket in '{sql2}'"
-                ))
-            })?;
-            tokens.push(format!("[{}]", content.0.trim_matches('"')));
-            let end = index + 1 + content.0.len();
+            let Some((content, _)) = sql2[index + 1..].split_once(']') else {
+                if index > 0 {
+                    return Err(InvalidQueryException::thrown(format!(
+                        "Syntax error: unterminated bracket in '{sql2}'"
+                    )));
+                }
+                // Upstream takes all but the last character as the name, and
+                // then goes on after the bracket.
+                let mut content = sql2[1..].chars();
+                content.next_back();
+                tokens.push(format!("[{}]", content.as_str().trim_matches('"')));
+                continue;
+            };
+            tokens.push(format!("[{}]", content.trim_matches('"')));
+            let end = index + 1 + content.len();
             while characters.next_if(|&(next, _)| next <= end).is_some() {}
             continue;
         }

@@ -61,14 +61,15 @@ Kept as upstream has it:
 
 Not reproduced, and so not claimed:
 
-- The scanner of PHP runs without end on a quoted text that does not end.
-  Here it is a `ScannerException`.
+- PHP runs without end on a quoted text in a CND file that does not end, and
+  on a `[` without a `]` in a query (but not as the first character).
+  Here they are a `ScannerException` and an `InvalidQueryException`.
 - `phpcr:nodes:update` without a terminal and without `--no-interaction`
   asks until PHP has no more memory. Here it is a `RuntimeException`.
 - `phpcr:node:dump --ref-format=path` writes the path of a property with one
   reference. PHP makes an array from the node object and fails.
-- Dates are those that `php_date` reads. Another text is an exception of the
-  class `Unsupported`.
+- Dates are those that `php_date` reads. Another text (`12.5`, `a/b`) is an
+  exception of the class `Unsupported`.
 - The text of an exception names the interface where PHP names the class of
   the implementation.
 - The warnings of PHP, for example for `--set-prop` without `=`.

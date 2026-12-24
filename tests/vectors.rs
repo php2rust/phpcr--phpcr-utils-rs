@@ -3,15 +3,16 @@
 //!
 //! Upstream: none
 
+use std::collections::BTreeSet;
 use std::sync::{Arc, LazyLock};
 
 use php_value::datetime::DateTime;
 use php_value::stream::stream_get_contents;
 use php_value::vectors::{Outcome, decode, outcome};
 use php_value::{PhpArray, Thrown, Value};
-use php2rust_phpcr::Item;
 use php2rust_phpcr::mocks::MockNamespaceRegistry;
 use php2rust_phpcr::node_type::{ItemDefinitionInterface, NodeTypeDefinitionInterface};
+use php2rust_phpcr::{Item, PropertyType};
 use php2rust_phpcr_utils::cnd::parser::CndParser;
 use php2rust_phpcr_utils::cnd::reader::BufferReader;
 use php2rust_phpcr_utils::cnd::scanner::GenericScanner;
@@ -44,6 +45,30 @@ fn answer(result: Result<Value, Thrown>) -> Outcome {
     }
 }
 
+/// The answer of PHP. An exception names the interface here, and the class
+/// that implements it in PHP.
+fn expected(recorded: &Json) -> Outcome {
+    match outcome(recorded).unwrap() {
+        Outcome::Throws { class, message } => {
+            let message = message
+                .split(", called in ")
+                .next()
+                .unwrap()
+                .replace(
+                    "Jackalope\\NodeType\\NodeDefinitionTemplate::",
+                    "PHPCR\\NodeType\\NodeDefinitionTemplateInterface::",
+                )
+                .replace("Jackalope\\", "PHPCR\\")
+                .replace(
+                    " is not supported by this query language",
+                    "Interface is not supported by this query language",
+                );
+            Outcome::Throws { class, message }
+        }
+        value @ Outcome::Value(_) => value,
+    }
+}
+
 /// Compare each case of a group: the last column is the answer of PHP. All
 /// differences are in one message.
 pub fn check(group: &str, call: impl Fn(&Json) -> Result<Value, Thrown>) {
@@ -53,7 +78,7 @@ pub fn check(group: &str, call: impl Fn(&Json) -> Result<Value, Thrown>) {
         .iter()
         .filter_map(|case| {
             let columns = case.as_array().unwrap();
-            let expected = outcome(columns.last().unwrap()).unwrap();
+            let expected = expected(columns.last().unwrap());
             let actual = answer(call(case));
             let input = Json::from(&columns[..columns.len() - 1]);
             (actual != expected)
@@ -66,7 +91,7 @@ pub fn check(group: &str, call: impl Fn(&Json) -> Result<Value, Thrown>) {
         "{group}: {} of {} differ\n{}",
         differences.len(),
         cases.len(),
-        differences[..differences.len().min(25)].join("\n")
+        differences[..differences.len().min(80)].join("\n")
     );
 }
 
@@ -196,11 +221,50 @@ fn values_as_php() {
             .determine_type(&decode(&case[0]).unwrap(), false)
             .map(Value::Int)
     });
-    check("convert_type", |case| {
-        converter
-            .convert_type(&decode(&case[0]).unwrap(), int(&case[1]), int(&case[2]))
-            .map(|value| plain(&value))
-    });
+    let mut unsupported = BTreeSet::new();
+    let mut differences = Vec::new();
+    for case in DATA["convert_type"].as_array().unwrap() {
+        let value = decode(&case[0]).unwrap();
+        let result = converter.convert_type(&value, int(&case[1]), int(&case[2]));
+        match result {
+            // The time now.
+            Ok(date) if value == Value::from("") && case[1] == PropertyType::DATE => {
+                assert!(date.as_object().is_some());
+            }
+            Err(error) if error.class == "Unsupported" => {
+                unsupported.insert(String::from_utf8_lossy(error.message.as_bytes()).into_owned());
+            }
+            result => {
+                let actual = answer(result.map(|value| plain(&value)));
+                let expected = expected(&case[3]);
+                if actual != expected {
+                    differences.push(format!("{case}\n  Rust: {actual:?}"));
+                }
+            }
+        }
+    }
+    assert_eq!(differences.len(), 0, "{}", differences.join("\n"));
+    // The limit in `docs/port.md`.
+    let texts: Vec<&str> = unsupported
+        .iter()
+        .map(|message| message.rsplit("by this port: ").next().unwrap())
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            "-7",
+            "/a/b",
+            "12.5",
+            "1e3",
+            "550e8400-e29b-41d4-a716-446655440000",
+            "a",
+            "a/b",
+            "example.com",
+            "http://example.com/a?b=c",
+            "jcr:a",
+            "urn:x:y",
+        ]
+    );
 }
 
 #[test]
@@ -329,7 +393,7 @@ fn sql2_tokens_as_php() {
 fn queries_as_php() {
     let mut differences = Vec::new();
     let mut compare = |sql2: &str, expected: &Json, actual: Result<String, Thrown>| {
-        let expected = outcome(expected).unwrap();
+        let expected = self::expected(expected);
         let actual = answer(actual.map(Value::from));
         if expected != actual {
             differences.push(format!("{sql2}\n  PHP:  {expected:?}\n  Rust: {actual:?}"));

@@ -118,7 +118,15 @@ fn node_update(case: &Case) {
     match case.exception {
         Some(class) => {
             let error = execute_command_error(&mut application, "phpcr:nodes:update", &input);
-            assert_eq!(error.class(), class);
+            // `InvalidOptionException` extends `\InvalidArgumentException`.
+            let actual = error.class();
+            let actual =
+                if actual == "Symfony\\Component\\Console\\Exception\\InvalidOptionException" {
+                    "InvalidArgumentException"
+                } else {
+                    actual
+                };
+            assert_eq!(actual, class);
         }
         None => {
             execute_command(&mut application, "phpcr:nodes:update", &input, 0);
@@ -174,4 +182,19 @@ fn testApplyClosure() {
         )
     });
     execute_command(&mut application, "phpcr:nodes:update", &args, 0);
+}
+
+/// Not in upstream: a text that the program did not give to the helper.
+#[test]
+fn an_unknown_closure_text_is_an_error() {
+    let mut mocks = Mocks::default();
+    setup_query_manager(&mut mocks, "SELECT foo FROM bar", MockNode::new());
+    let mut application = mocks.application(NodesUpdateCommand::command());
+    let args = [
+        ("--query", Value::from("SELECT foo FROM bar")),
+        ("--no-interaction", Value::Bool(true)),
+        ("--apply-closure", list(&["$node->remove();"])),
+    ];
+    let error = execute_command_error(&mut application, "phpcr:nodes:update", &args);
+    assert_eq!(error.class(), "RuntimeException");
 }
