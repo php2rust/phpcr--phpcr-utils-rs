@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/QOM/QomToSql2QueryConverter.php
 
-use php_value::Thrown;
-use php2rust_phpcr::query::qom::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::query::qom::{
     ConstraintInterface, ConstraintKind, DynamicOperandInterface, JoinConditionInterface,
     JoinConditionKind, JoinInterface, OperandKind, SourceInterface, SourceKind,
 };

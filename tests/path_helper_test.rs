@@ -2,8 +2,8 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/PathHelperTest.php
 
-use php2rust_phpcr::{NamespaceException, RepositoryException};
-use php2rust_phpcr_utils::PathHelper;
+use php2rs_phpcr_phpcr::{NamespaceException, RepositoryException};
+use php2rs_phpcr_phpcr_utils::PathHelper;
 
 use crate::support::{strings, throws};
 

@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/CND/Reader/BufferReaderTest.php
 
-use php2rust_phpcr_utils::cnd::reader::{BufferReader, ReaderInterface};
+use php2rs_phpcr_phpcr_utils::cnd::reader::{BufferReader, ReaderInterface};
 
 /// `forward()` until the reader has `text`, one character at a time.
 #[track_caller]

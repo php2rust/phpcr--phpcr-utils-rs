@@ -6,15 +6,15 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_value::{Thrown, Value};
-use php2rust_phpcr::PropertyType;
-use php2rust_phpcr::mocks::MockNodeTypeManager;
-use php2rust_phpcr::node_type::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::PropertyType;
+use php2rs_phpcr_phpcr::mocks::MockNodeTypeManager;
+use php2rs_phpcr_phpcr::node_type::{
     ItemDefinitionInterface, NodeDefinitionInterface, NodeDefinitionTemplateInterface,
     NodeTypeDefinitionInterface, NodeTypeInterface, NodeTypeTemplateInterface,
     PropertyDefinitionInterface, PropertyDefinitionTemplateInterface, Templates,
 };
-use php2rust_phpcr::version::OnParentVersionAction;
+use php2rs_phpcr_phpcr::version::OnParentVersionAction;
 
 /// What the templates of properties and child nodes have in common.
 #[expect(clippy::struct_excessive_bools, reason = "the attributes of an item")]

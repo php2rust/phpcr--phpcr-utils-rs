@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/CND/Scanner/TokenQueueTest.php
 
-use php2rust_phpcr_utils::cnd::scanner::{Token, TokenQueue};
+use php2rs_phpcr_phpcr_utils::cnd::scanner::{Token, TokenQueue};
 
 fn token(n: i64) -> Token {
     Token::new(n, format!("token {n}"))

@@ -5,11 +5,11 @@
 
 use std::sync::Arc;
 
-use php_value::{Thrown, Value};
-use php2rust_phpcr::query::qom::query_object_model_constants_interface::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::{
     JCR_ORDER_ASCENDING, JCR_ORDER_DESCENDING,
 };
-use php2rust_phpcr::query::qom::{
+use php2rs_phpcr_phpcr::query::qom::{
     AndInterface, BindVariableValueInterface, ChildNodeInterface, ChildNodeJoinConditionInterface,
     ColumnInterface, ComparisonInterface, ConstraintInterface, ConstraintKind,
     DescendantNodeInterface, DescendantNodeJoinConditionInterface, DynamicOperandInterface,
@@ -21,8 +21,8 @@ use php2rust_phpcr::query::qom::{
     SameNodeInterface, SameNodeJoinConditionInterface, SelectorInterface, SourceInterface,
     SourceKind, StaticOperandInterface, UpperCaseInterface,
 };
-use php2rust_phpcr::query::{QueryInterface, QueryResultInterface};
-use php2rust_phpcr::{ExceptionClass, NodeInterface, UnsupportedRepositoryOperationException};
+use php2rs_phpcr_phpcr::query::{QueryInterface, QueryResultInterface};
+use php2rs_phpcr_phpcr::{ExceptionClass, NodeInterface, UnsupportedRepositoryOperationException};
 
 /// Which interface a [`Part`] stands for. `Other` is an object of the common
 /// interface alone.

@@ -3,10 +3,10 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use php_value::filter::{FILTER_VALIDATE_URL, filter_var};
-use php_value::random::mt_rand;
-use php_value::{Thrown, Value};
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::filter::{FILTER_VALIDATE_URL, filter_var};
+use php2rs_compatibility_tools::value::random::mt_rand;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::{
     ExceptionClass, ItemInterface, ItemNotFoundException, NamespaceException, NodeInterface,
     RepositoryException, SessionInterface,
 };

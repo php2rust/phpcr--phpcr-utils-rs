@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
-use php2rust_phpcr::mocks::MockNodeTypeManager;
-use php2rust_phpcr::named_items;
-use php2rust_phpcr_utils::console::command::NodeTypeListCommand;
+use php2rs_phpcr_phpcr::mocks::MockNodeTypeManager;
+use php2rs_phpcr_phpcr::named_items;
+use php2rs_phpcr_phpcr_utils::console::command::NodeTypeListCommand;
 
 use crate::console_support::{Mocks, ONCE, execute_command};
 

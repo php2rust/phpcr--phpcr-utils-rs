@@ -9,8 +9,8 @@ use std::ptr;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use php_value::Thrown;
-use php2rust_phpcr::{ItemInterface, ItemVisitorInterface, NodeInterface};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::{ItemInterface, ItemVisitorInterface, NodeInterface};
 
 use crate::TreeWalkerFilterInterface;
 

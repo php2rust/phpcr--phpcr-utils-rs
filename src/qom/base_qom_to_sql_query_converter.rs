@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use php_value::{Thrown, Value};
-use php2rust_phpcr::query::qom::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::query::qom::{
     ColumnInterface, ComparisonInterface, ConstraintInterface, DynamicOperandInterface,
     FullTextSearchInterface, OperandKind, OrderingInterface, PropertyExistenceInterface,
     PropertyValueInterface, QueryObjectModelInterface, SelectorInterface, SourceInterface,

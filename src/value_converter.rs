@@ -2,14 +2,16 @@
 
 use std::cmp::Ordering;
 
-use php_value::bcmath::BcNumber;
-use php_value::numeric::float_to_int;
-use php_value::ops::{to_float, to_int, to_string};
-use php_value::stream::{Resource, fopen, fwrite, rewind, stream_get_contents, temp_stream};
-use php_value::url::rawurlencode;
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use php2rust_phpcr::php::var_export;
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::bcmath::BcNumber;
+use php2rs_compatibility_tools::value::numeric::float_to_int;
+use php2rs_compatibility_tools::value::ops::{to_float, to_int, to_string};
+use php2rs_compatibility_tools::value::stream::{
+    Resource, fopen, fwrite, rewind, stream_get_contents, temp_stream,
+};
+use php2rs_compatibility_tools::value::url::rawurlencode;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_phpcr_phpcr::php::var_export;
+use php2rs_phpcr_phpcr::{
     ExceptionClass, PropertyType, RepositoryException, ValueFormatException, node_of, property_of,
 };
 

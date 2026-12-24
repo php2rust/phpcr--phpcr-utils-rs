@@ -5,10 +5,10 @@
 use std::sync::Arc;
 
 use mockall::Sequence;
-use php_value::{PhpArray, Value};
-use php2rust_phpcr::mocks::{MockNode, MockProperty, MockQuery};
-use php2rust_phpcr_utils::console::command::NodesUpdateCommand;
-use php2rust_phpcr_utils::console::helper::{NodeClosure, PhpcrHelper};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_phpcr_phpcr::mocks::{MockNode, MockProperty, MockQuery};
+use php2rs_phpcr_phpcr_utils::console::command::NodesUpdateCommand;
+use php2rs_phpcr_phpcr_utils::console::helper::{NodeClosure, PhpcrHelper};
 
 use crate::console_support::{
     Mocks, execute_command, execute_command_error, list, permit_save, query_result,

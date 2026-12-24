@@ -1,0 +1,16 @@
+[package]
+name = "php2rust-phpcr-utils"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-phpcr-phpcr-utils; use that crate instead"
+
+[features]
+console = ["php2rs-phpcr-phpcr-utils/console"]
+
+[dependencies]
+php2rs-phpcr-phpcr-utils = { path = "..", default-features = false }
+
+[lints]
+workspace = true

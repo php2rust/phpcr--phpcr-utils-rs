@@ -4,10 +4,10 @@
 
 use std::sync::Arc;
 
-use php2rust_phpcr::mocks::MockQueryObjectModelFactory;
-use php2rust_phpcr::query::InvalidQueryException;
-use php2rust_phpcr_utils::ValueConverter;
-use php2rust_phpcr_utils::qom::Sql2ToQomQueryConverter;
+use php2rs_phpcr_phpcr::mocks::MockQueryObjectModelFactory;
+use php2rs_phpcr_phpcr::query::InvalidQueryException;
+use php2rs_phpcr_phpcr_utils::ValueConverter;
+use php2rs_phpcr_phpcr_utils::qom::Sql2ToQomQueryConverter;
 
 use crate::support::throws;
 

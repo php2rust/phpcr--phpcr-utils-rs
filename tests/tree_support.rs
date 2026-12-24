@@ -4,9 +4,9 @@
 
 use std::sync::{Arc, Weak};
 
-use php_value::{PhpArray, PhpString, Value};
-use php2rust_phpcr::mocks::{MockNode, MockProperty};
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Value};
+use php2rs_phpcr_phpcr::mocks::{MockNode, MockProperty};
+use php2rs_phpcr_phpcr::{
     Item, NodeInterface, OneOrMany, PropertyInterface, PropertyType, named_items, node_value,
 };
 

@@ -4,11 +4,13 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_value::Value;
-use php2rust_phpcr::mocks::{MockNode, MockNodeType};
-use php2rust_phpcr::{ExceptionClass, NodeInterface, PathNotFoundException};
-use php2rust_phpcr_utils::console::command::NodeTouchCommand;
-use php2rust_phpcr_utils::console::helper::{NodeOperations, PhpcrHelper, PhpcrHelperOverrides};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::mocks::{MockNode, MockNodeType};
+use php2rs_phpcr_phpcr::{ExceptionClass, NodeInterface, PathNotFoundException};
+use php2rs_phpcr_phpcr_utils::console::command::NodeTouchCommand;
+use php2rs_phpcr_phpcr_utils::console::helper::{
+    NodeOperations, PhpcrHelper, PhpcrHelperOverrides,
+};
 use symfony_console::exception::Result;
 use symfony_console::output::output::OutputInterface;
 

@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
-use php_value::Value;
-use php2rust_phpcr::mocks::MockQuery;
-use php2rust_phpcr_utils::console::command::WorkspaceQueryCommand;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::mocks::MockQuery;
+use php2rs_phpcr_phpcr_utils::console::command::WorkspaceQueryCommand;
 
 use crate::console_support::{Mocks, execute_command, query_result};
 

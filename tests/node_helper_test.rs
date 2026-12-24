@@ -5,9 +5,10 @@
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
-use php2rust_phpcr::RepositoryException;
-use php2rust_phpcr::mocks::MockNode;
-use php2rust_phpcr_utils::NodeHelper;
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_phpcr_phpcr::RepositoryException;
+use php2rs_phpcr_phpcr::mocks::MockNode;
+use php2rs_phpcr_phpcr_utils::NodeHelper;
 
 use crate::support::{strings, throws};
 

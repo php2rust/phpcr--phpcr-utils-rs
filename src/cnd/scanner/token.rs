@@ -2,7 +2,7 @@
 
 use std::fmt;
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use super::GenericToken;
 

@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Command/WorkspaceCreateCommand.php
 
-use php_value::Value;
-use php2rust_phpcr::repository_interface::OPTION_WORKSPACE_MANAGEMENT_SUPPORTED;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::repository_interface::OPTION_WORKSPACE_MANAGEMENT_SUPPORTED;
 use symfony_console::command::command::{Command, CommandHandler};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::input::input::Input;

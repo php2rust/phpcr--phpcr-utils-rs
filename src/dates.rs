@@ -6,11 +6,13 @@
 //!
 //! Upstream: none
 
-use php_date::object::{DateTime as PhpDateObject, thrown};
-use php_date::{DateTimeImmutable as PhpDate, DateTimeZone};
-use php_value::date_create::create_from_format;
-use php_value::datetime::{DateTime, DateTimeImmutable, TimeZone, date_default_timezone_get};
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::date::object::{DateTime as PhpDateObject, thrown};
+use php2rs_compatibility_tools::date::{DateTimeImmutable as PhpDate, DateTimeZone};
+use php2rs_compatibility_tools::value::date_create::create_from_format;
+use php2rs_compatibility_tools::value::datetime::{
+    DateTime, DateTimeImmutable, TimeZone, date_default_timezone_get,
+};
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 /// The date of a `\DateTime` object; `None` for another value, also for a
 /// `\DateTimeImmutable`.

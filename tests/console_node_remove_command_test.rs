@@ -2,9 +2,9 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/Console/Command/NodeRemoveCommandTest.php
 
-use php_value::Value;
-use php2rust_phpcr::exception::is_a;
-use php2rust_phpcr_utils::console::command::NodeRemoveCommand;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::exception::is_a;
+use php2rs_phpcr_phpcr_utils::console::command::NodeRemoveCommand;
 
 use crate::console_support::{Mocks, execute_command, execute_command_error, permit_save};
 

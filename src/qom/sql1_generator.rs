@@ -1,8 +1,8 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/QOM/Sql1Generator.php
 
-use php_value::compare::loose_equals;
-use php_value::ops::to_int;
-use php_value::{Thrown, Value};
+use php2rs_compatibility_tools::value::compare::loose_equals;
+use php2rs_compatibility_tools::value::ops::to_int;
+use php2rs_compatibility_tools::value::{Thrown, Value};
 
 use super::BaseSqlGenerator;
 use crate::ValueConverter;

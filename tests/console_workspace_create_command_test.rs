@@ -2,9 +2,9 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/Console/Command/WorkspaceCreateCommandTest.php
 
-use php_value::Value;
-use php2rust_phpcr::repository_interface::OPTION_WORKSPACE_MANAGEMENT_SUPPORTED;
-use php2rust_phpcr_utils::console::command::WorkspaceCreateCommand;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::repository_interface::OPTION_WORKSPACE_MANAGEMENT_SUPPORTED;
+use php2rs_phpcr_phpcr_utils::console::command::WorkspaceCreateCommand;
 
 use crate::console_support::{Mocks, ONCE, execute_command};
 use crate::support::strings;

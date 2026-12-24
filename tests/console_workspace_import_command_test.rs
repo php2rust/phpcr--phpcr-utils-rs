@@ -2,12 +2,12 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/Console/Command/WorkspaceImportCommandTest.php
 
-use php_value::Value;
-use php2rust_phpcr::import_uuid_behavior_interface::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::import_uuid_behavior_interface::{
     IMPORT_UUID_COLLISION_THROW, IMPORT_UUID_CREATE_NEW,
 };
-use php2rust_phpcr::repository_interface::OPTION_XML_IMPORT_SUPPORTED;
-use php2rust_phpcr_utils::console::command::WorkspaceImportCommand;
+use php2rs_phpcr_phpcr::repository_interface::OPTION_XML_IMPORT_SUPPORTED;
+use php2rs_phpcr_phpcr_utils::console::command::WorkspaceImportCommand;
 
 use crate::console_support::{Mocks, ONCE, execute_command, permit_save};
 

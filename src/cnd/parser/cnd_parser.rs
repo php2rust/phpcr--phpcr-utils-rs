@@ -3,13 +3,13 @@
 use std::mem;
 use std::sync::Arc;
 
-use php_value::{Thrown, Value};
-use php2rust_phpcr::PropertyType;
-use php2rust_phpcr::node_type::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::PropertyType;
+use php2rs_phpcr_phpcr::node_type::{
     NodeDefinitionTemplateInterface, NodeTypeManagerInterface, NodeTypeTemplateInterface,
     PropertyDefinitionTemplateInterface,
 };
-use php2rust_phpcr::version::OnParentVersionAction;
+use php2rs_phpcr_phpcr::version::OnParentVersionAction;
 
 use super::AbstractParser;
 use crate::cnd::exception::ParserException;

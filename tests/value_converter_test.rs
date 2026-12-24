@@ -4,13 +4,13 @@
 
 use std::sync::Arc;
 
-use php_date::DateTimeImmutable;
-use php_date::object::DateTime;
-use php_value::stream::{Resource, stream_get_contents, temp_stream};
-use php_value::{PhpArray, PhpObject, Thrown, Value, datetime};
-use php2rust_phpcr::mocks::MockNode;
-use php2rust_phpcr::{PropertyType, RepositoryException, ValueFormatException, node_value};
-use php2rust_phpcr_utils::ValueConverter;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::object::DateTime;
+use php2rs_compatibility_tools::value::stream::{Resource, stream_get_contents, temp_stream};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value, datetime};
+use php2rs_phpcr_phpcr::mocks::MockNode;
+use php2rs_phpcr_phpcr::{PropertyType, RepositoryException, ValueFormatException, node_value};
+use php2rs_phpcr_phpcr_utils::ValueConverter;
 
 use crate::support::{date, throws};
 

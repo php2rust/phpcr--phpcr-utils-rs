@@ -2,18 +2,18 @@
 
 use std::sync::Arc;
 
-use php_value::numeric::is_numeric;
-use php_value::ops::{to_float, to_int};
-use php_value::{Thrown, Value};
-use php2rust_phpcr::exception::is_a;
-use php2rust_phpcr::query::InvalidQueryException;
-use php2rust_phpcr::query::qom::{
+use php2rs_compatibility_tools::value::numeric::is_numeric;
+use php2rs_compatibility_tools::value::ops::{to_float, to_int};
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::exception::is_a;
+use php2rs_phpcr_phpcr::query::InvalidQueryException;
+use php2rs_phpcr_phpcr::query::qom::{
     ColumnInterface, ConstraintInterface, DynamicOperandInterface, JoinConditionInterface,
     OrderingInterface, PropertyValueInterface, QueryObjectModelFactoryInterface,
     QueryObjectModelInterface, SourceInterface, StaticOperandInterface,
     query_object_model_constants_interface as constants,
 };
-use php2rust_phpcr::{ExceptionClass, PropertyType};
+use php2rs_phpcr_phpcr::{ExceptionClass, PropertyType};
 
 use super::Sql2Scanner;
 use crate::{ValueConverter, dates};

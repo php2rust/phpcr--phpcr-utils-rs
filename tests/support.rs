@@ -5,10 +5,10 @@
 use std::any::type_name;
 use std::fmt::Debug;
 
-use php_date::DateTimeImmutable;
-use php_date::object::DateTime;
-use php_value::{Thrown, Value};
-use php2rust_phpcr::ExceptionClass;
+use php2rs_compatibility_tools::date::DateTimeImmutable;
+use php2rs_compatibility_tools::date::object::DateTime;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::ExceptionClass;
 
 /// PHP's list of strings.
 pub fn strings(values: &[&str]) -> Vec<String> {

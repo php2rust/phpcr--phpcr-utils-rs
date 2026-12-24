@@ -4,9 +4,9 @@ use std::collections::HashMap;
 use std::fmt;
 use std::sync::Arc;
 
-use php_value::{PhpArray, PhpObject, Thrown, Value};
-use php2rust_phpcr::query::QueryInterface;
-use php2rust_phpcr::{NodeInterface, SessionInterface};
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Thrown, Value};
+use php2rs_phpcr_phpcr::query::QueryInterface;
+use php2rs_phpcr_phpcr::{NodeInterface, SessionInterface};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::helper::helper_set::HelperInterface;
 use symfony_console::output::output::OutputInterface;

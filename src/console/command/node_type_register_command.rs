@@ -3,10 +3,10 @@
 use std::fs::{self, File};
 use std::path::Path;
 
-use php_value::Value;
-use php_value::constants::PHP_EOL;
-use php2rust_phpcr::node_type::NodeTypeExistsException;
-use php2rust_phpcr::{ExceptionClass, SessionInterface};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::constants::PHP_EOL;
+use php2rs_phpcr_phpcr::node_type::NodeTypeExistsException;
+use php2rs_phpcr_phpcr::{ExceptionClass, SessionInterface};
 use symfony_console::command::command::{Command, CommandHandler};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::input::input::Input;

@@ -16,7 +16,7 @@
 //! the MIT licence and the Apache License 2.0.
 //!
 //! ```
-//! use php2rust_phpcr_utils::PathHelper;
+//! use php2rs_phpcr_phpcr_utils::PathHelper;
 //!
 //! let path = PathHelper::absolutize_path("../b", "/a/c", false, true).unwrap();
 //! assert_eq!(path.as_deref(), Some("/a/b"));
