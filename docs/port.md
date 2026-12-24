@@ -35,7 +35,7 @@ example().unwrap();
 | `TreeWalker` with visitors and filters | `TreeWalker.php` | the recorded dumps of a tree |
 | `TraversingItemVisitor`: the abstract methods are the trait `TraversingItemVisitorHooks` | `TraversingItemVisitor.php` | recorded visits (upstream's test is a "to do") |
 | `cnd`: the readers, the scanner, the parser and the writer | `CND/` | their tests; recorded tokens, node types and texts |
-| `qom`: `QueryBuilder`, the generators for SQL1 and SQL2, the converters in both directions, the scanner | `QOM/` | their tests; recorded queries |
+| `qom`: `QueryBuilder`, the generators for SQL1 and SQL2, the converters in both directions, the scanner. A parser for a statement of its own takes a `Sql2Parser` from `Sql2ToQomQueryConverter::parser()`; in PHP, it extends the converter | `QOM/` | their tests; recorded queries |
 | `console` (feature `console`): the 14 commands, the two helpers, the tree dumpers, and `application()`, which is `bin/phpcr` | `Console/`, `bin/phpcr` | their tests; the recorded names, texts, arguments and options; recorded dumps |
 
 What PHP does in another way:

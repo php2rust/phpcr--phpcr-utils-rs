@@ -24,4 +24,4 @@ pub use query_builder::{QueryBuilder, Statement};
 pub use sql1_generator::Sql1Generator;
 pub use sql2_generator::Sql2Generator;
 pub use sql2_scanner::Sql2Scanner;
-pub use sql2_to_qom_query_converter::Sql2ToQomQueryConverter;
+pub use sql2_to_qom_query_converter::{ColumnData, Sql2Parser, Sql2ToQomQueryConverter};

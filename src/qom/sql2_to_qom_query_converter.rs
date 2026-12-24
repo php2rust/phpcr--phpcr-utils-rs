@@ -44,31 +44,47 @@ impl Sql2ToQomQueryConverter {
     /// `InvalidQueryException` for a query with errors, and the errors of the
     /// factory.
     pub fn parse(&self, sql2: &str) -> Result<Arc<dyn QueryObjectModelInterface>, Thrown> {
-        Parser {
+        self.parser(sql2)?.parse()
+    }
+
+    /// The parser for the parts of `sql2`.
+    ///
+    /// # Errors
+    ///
+    /// `InvalidQueryException` when the text cannot be split into tokens.
+    pub fn parser<'a>(&'a self, sql2: &'a str) -> Result<Sql2Parser<'a>, Thrown> {
+        Ok(Sql2Parser {
             factory: &*self.factory,
             value_converter: &self.value_converter,
             scanner: Sql2Scanner::new(sql2)?,
             sql2,
             selectors: Vec::new(),
-        }
-        .parse()
+        })
     }
 }
 
 /// Selector (when there is one), property and column name.
-type ColumnData = (Option<String>, String, String);
+pub type ColumnData = (Option<String>, String, String);
 
-/// The state for one query.
-struct Parser<'a> {
+/// Parses the parts of one query.
+///
+/// In PHP, a parser for a statement of its own (such as an `UPDATE`) extends
+/// `Sql2ToQomQueryConverter` and calls its protected methods. Here, it takes
+/// this parser from [`Sql2ToQomQueryConverter::parser`]. It reads its own
+/// tokens from [`scanner`](Self::scanner), and calls the methods for the
+/// parts that all statements have.
+#[derive(Debug)]
+pub struct Sql2Parser<'a> {
     factory: &'a dyn QueryObjectModelFactoryInterface,
     value_converter: &'a ValueConverter,
-    scanner: Sql2Scanner,
+    /// The tokens that are not read yet.
+    pub scanner: Sql2Scanner,
     sql2: &'a str,
     /// The names of the selectors. When there is one, it is implicit.
     selectors: Vec<String>,
 }
 
-impl Parser<'_> {
+impl Sql2Parser<'_> {
     fn parse(mut self) -> Result<Arc<dyn QueryObjectModelInterface>, Thrown> {
         let mut source = None;
         let mut columns = Vec::new();
@@ -87,7 +103,7 @@ impl Parser<'_> {
                 }
                 "WHERE" => {
                     self.expect(&["WHERE"])?;
-                    constraint = Some(self.parse_constraint(None, 0)?);
+                    constraint = Some(self.parse_constraint()?);
                 }
                 "ORDER" => {
                     self.expect(&["ORDER", "BY"])?;
@@ -117,7 +133,12 @@ impl Parser<'_> {
     }
 
     /// `Source ::= Selector | Join`
-    fn parse_source(&mut self) -> Result<Arc<dyn SourceInterface>, Thrown> {
+    ///
+    /// # Errors
+    ///
+    /// `InvalidQueryException` for a query with errors, and the errors of the
+    /// factory.
+    pub fn parse_source(&mut self) -> Result<Arc<dyn SourceInterface>, Thrown> {
         let mut left = self.parse_selector()?;
         while ["JOIN", "INNER", "RIGHT", "LEFT"]
             .iter()
@@ -221,7 +242,16 @@ impl Parser<'_> {
     /// `Constraint ::= And | Or | Not | Comparison | PropertyExistence |
     /// FullTextSearch | SameNode | ChildNode | DescendantNode`, by precedence
     /// climbing.
-    fn parse_constraint(
+    ///
+    /// # Errors
+    ///
+    /// `InvalidQueryException` for a query with errors, and the errors of the
+    /// factory.
+    pub fn parse_constraint(&mut self) -> Result<Arc<dyn ConstraintInterface>, Thrown> {
+        self.climb_constraint(None, 0)
+    }
+
+    fn climb_constraint(
         &mut self,
         left: Option<Arc<dyn ConstraintInterface>>,
         minimum: u8,
@@ -238,7 +268,7 @@ impl Parser<'_> {
             while let Some(next) = self.next_precedence()
                 && next > precedence
             {
-                right = self.parse_constraint(Some(right), next)?;
+                right = self.climb_constraint(Some(right), next)?;
             }
             left = if precedence == AND {
                 self.factory.and_constraint(&left, &right)?
@@ -267,7 +297,7 @@ impl Parser<'_> {
         }
         if self.next_is("(") {
             self.expect(&["("])?;
-            let constraint = self.parse_constraint(None, 0)?;
+            let constraint = self.parse_constraint()?;
             self.expect(&[")"])?;
             return Ok(constraint);
         }
@@ -479,7 +509,11 @@ impl Parser<'_> {
     /// `Literal ::= CastLiteral | UncastLiteral`
     ///
     /// A string with the form of a date is a date.
-    fn parse_literal_value(&mut self) -> Result<Value, Thrown> {
+    ///
+    /// # Errors
+    ///
+    /// `InvalidQueryException` for a token that is no literal.
+    pub fn parse_literal_value(&mut self) -> Result<Value, Thrown> {
         let token = self.scanner.fetch_next_token();
         if token.eq_ignore_ascii_case("CAST") {
             return self.parse_cast_literal();
@@ -546,7 +580,7 @@ impl Parser<'_> {
 
     /// The names of a column. The selector can be of a source that comes
     /// later, and so it is examined later.
-    fn scan_column(&mut self) -> ColumnData {
+    pub fn scan_column(&mut self) -> ColumnData {
         let (selector, property) = self.parse_identifier();
         let column = if self.next_is("AS") {
             self.scanner.fetch_next_token();
