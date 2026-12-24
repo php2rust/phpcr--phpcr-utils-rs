@@ -3,9 +3,9 @@
 use std::borrow::Cow;
 use std::fmt;
 
-use php_value::{Thrown, Value};
-use php2rust_phpcr::PropertyType;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface as constants;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::PropertyType;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface as constants;
 
 use super::Sql2Generator;
 use crate::{ValueConverter, dates};

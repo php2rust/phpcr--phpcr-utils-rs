@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/PathHelper.php
 
-use php_value::Thrown;
-use php2rust_phpcr::{ExceptionClass, NamespaceException, RepositoryException};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::{ExceptionClass, NamespaceException, RepositoryException};
 
 /// Functions for paths, for PHPCR implementations.
 ///

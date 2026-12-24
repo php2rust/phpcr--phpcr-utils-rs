@@ -2,13 +2,13 @@
 
 use std::sync::Arc;
 
-use php_value::{Key, PhpArray, Thrown, Value};
-use php2rust_phpcr::query::qom::{
+use php2rs_compatibility_tools::value::{Key, PhpArray, Thrown, Value};
+use php2rs_phpcr_phpcr::query::qom::{
     ColumnInterface, ConstraintInterface, DynamicOperandInterface, JoinConditionInterface,
     OrderingInterface, QueryObjectModelFactoryInterface, QueryObjectModelInterface,
     SourceInterface, query_object_model_constants_interface as constants,
 };
-use php2rust_phpcr::query::{QueryResultInterface, query_interface};
+use php2rs_phpcr_phpcr::query::{QueryResultInterface, query_interface};
 
 use super::Sql2ToQomQueryConverter;
 

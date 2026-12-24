@@ -1,12 +1,12 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Command/WorkspaceImportCommand.php
 
-use php_value::Value;
-use php_value::path::realpath;
-use php2rust_phpcr::import_uuid_behavior_interface::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::path::realpath;
+use php2rs_phpcr_phpcr::import_uuid_behavior_interface::{
     IMPORT_UUID_COLLISION_REMOVE_EXISTING, IMPORT_UUID_COLLISION_REPLACE_EXISTING,
     IMPORT_UUID_COLLISION_THROW, IMPORT_UUID_CREATE_NEW,
 };
-use php2rust_phpcr::repository_interface::OPTION_XML_IMPORT_SUPPORTED;
+use php2rs_phpcr_phpcr::repository_interface::OPTION_XML_IMPORT_SUPPORTED;
 use symfony_console::command::command::{Command, CommandHandler};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::input::input::Input;

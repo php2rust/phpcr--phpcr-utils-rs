@@ -5,9 +5,9 @@
 use std::fs;
 use std::path::Path;
 
-use php_value::Value;
-use php2rust_phpcr::repository_interface::OPTION_XML_EXPORT_SUPPORTED;
-use php2rust_phpcr_utils::console::command::WorkspaceExportCommand;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::repository_interface::OPTION_XML_EXPORT_SUPPORTED;
+use php2rs_phpcr_phpcr_utils::console::command::WorkspaceExportCommand;
 
 use crate::console_support::{Mocks, ONCE, execute_command};
 

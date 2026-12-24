@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/Console/Helper/PhpcrConsoleDumperHelperTest.php
 
-use php2rust_phpcr_utils::console::helper::{DumperOptions, PhpcrConsoleDumperHelper};
+use php2rs_phpcr_phpcr_utils::console::helper::{DumperOptions, PhpcrConsoleDumperHelper};
 use symfony_console::output::null_output::NullOutput;
 
 #[test]

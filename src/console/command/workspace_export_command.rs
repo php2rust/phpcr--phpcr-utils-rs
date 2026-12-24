@@ -1,9 +1,9 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Command/WorkspaceExportCommand.php
 
-use php_value::Value;
-use php_value::path::realpath;
-use php_value::stream::fopen;
-use php2rust_phpcr::repository_interface::OPTION_XML_EXPORT_SUPPORTED;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::path::realpath;
+use php2rs_compatibility_tools::value::stream::fopen;
+use php2rs_phpcr_phpcr::repository_interface::OPTION_XML_EXPORT_SUPPORTED;
 use symfony_console::command::command::{Command, CommandHandler};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::input::input::Input;

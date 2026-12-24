@@ -11,7 +11,7 @@ pub mod helper;
 
 use std::sync::Arc;
 
-use php_value::{PhpString, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpString, Thrown, Value};
 use symfony_console::application::Application;
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::helper::helper_set::HelperSet;

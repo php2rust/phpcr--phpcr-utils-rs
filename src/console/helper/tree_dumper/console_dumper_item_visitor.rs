@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::fmt;
 use std::rc::Rc;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 use symfony_console::output::output::OutputInterface;
 
 use crate::console::into_thrown;

@@ -5,16 +5,16 @@
 
 use std::sync::Arc;
 
-use php_value::vectors::decode;
-use php_value::{Thrown, Value};
-use php2rust_phpcr_utils::console::application;
-use php2rust_phpcr_utils::console::command::{
+use php2rs_compatibility_tools::value::vectors::decode;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr_utils::console::application;
+use php2rs_phpcr_phpcr_utils::console::command::{
     NodeDumpCommand, NodeMoveCommand, NodeRemoveCommand, NodeTouchCommand, NodeTypeListCommand,
     NodeTypeRegisterCommand, NodesUpdateCommand, WorkspaceCreateCommand, WorkspaceDeleteCommand,
     WorkspaceExportCommand, WorkspaceImportCommand, WorkspaceListCommand, WorkspacePurgeCommand,
     WorkspaceQueryCommand,
 };
-use php2rust_phpcr_utils::console::helper::{DumperOptions, PhpcrConsoleDumperHelper};
+use php2rs_phpcr_phpcr_utils::console::helper::{DumperOptions, PhpcrConsoleDumperHelper};
 use serde_json::{Value as Json, json};
 use symfony_console::command::command::Command;
 use symfony_console::helper::helper_set::HelperSet;

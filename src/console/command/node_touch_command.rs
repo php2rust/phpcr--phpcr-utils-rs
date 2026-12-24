@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Command/NodeTouchCommand.php
 
-use php_value::Value;
-use php2rust_phpcr::{ExceptionClass, PathNotFoundException};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr::{ExceptionClass, PathNotFoundException};
 use symfony_console::command::command::{Command, CommandHandler};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::input::input::Input;

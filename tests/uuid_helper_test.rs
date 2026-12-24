@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/UUIDHelperTest.php
 
-use php2rust_phpcr_utils::UUIDHelper;
+use php2rs_phpcr_phpcr_utils::UUIDHelper;
 
 #[test]
 fn testGenerateUUID() {

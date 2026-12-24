@@ -4,16 +4,18 @@
 
 use std::sync::Arc;
 
-use php_value::{PhpArray, Value};
-use php2rust_phpcr::mocks::{MockQueryObjectModel, MockQueryObjectModelFactory, MockQueryResult};
-use php2rust_phpcr::query::QueryResultInterface;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_phpcr_phpcr::mocks::{
+    MockQueryObjectModel, MockQueryObjectModelFactory, MockQueryResult,
+};
+use php2rs_phpcr_phpcr::query::QueryResultInterface;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface::{
     JCR_JOIN_TYPE_INNER, JCR_JOIN_TYPE_LEFT_OUTER, JCR_JOIN_TYPE_RIGHT_OUTER,
 };
-use php2rust_phpcr::query::qom::{
+use php2rs_phpcr_phpcr::query::qom::{
     ConstraintInterface, DynamicOperandInterface, JoinConditionInterface, SourceInterface,
 };
-use php2rust_phpcr_utils::qom::QueryBuilder;
+use php2rs_phpcr_phpcr_utils::qom::QueryBuilder;
 
 use crate::qom_support::Part;
 

@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/CND/Reader/FileReaderTest.php
 
-use php2rust_phpcr_utils::cnd::reader::{FileReader, ReaderInterface};
+use php2rs_phpcr_phpcr_utils::cnd::reader::{FileReader, ReaderInterface};
 
 const FILEPATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cnd/TestFile.txt");
 

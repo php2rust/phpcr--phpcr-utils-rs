@@ -1,6 +1,6 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/CND/Scanner/GenericToken.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use super::Token;
 

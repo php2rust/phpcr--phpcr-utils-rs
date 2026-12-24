@@ -1,8 +1,8 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/QOM/NotSupportedOperandException.php
 
-use php_value::Thrown;
-use php2rust_phpcr::ExceptionClass;
-use php2rust_phpcr::exception::register;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::ExceptionClass;
+use php2rs_phpcr_phpcr::exception::register;
 
 /// The query language does not have this operand.
 #[derive(Debug)]

@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Helper/TreeDumper/ConsoleDumperPropertyVisitor.php
 
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_phpcr_phpcr::{
     Item, ItemVisitorInterface, OneOrMany, PropertyInterface, PropertyType, node_of,
 };
 

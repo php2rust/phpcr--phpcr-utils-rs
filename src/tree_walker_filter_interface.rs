@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use php_value::Thrown;
-use php2rust_phpcr::ItemInterface;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::ItemInterface;
 
 /// Decides which items a [`TreeWalker`](crate::TreeWalker) visits.
 pub trait TreeWalkerFilterInterface: fmt::Debug {

@@ -2,14 +2,14 @@
 
 use std::sync::Arc;
 
-use php_value::ops::to_string;
-use php_value::{Thrown, Value};
-use php2rust_phpcr::node_type::{
+use php2rs_compatibility_tools::value::ops::to_string;
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::node_type::{
     ItemDefinitionInterface, NodeDefinitionInterface, NodeTypeDefinitionInterface,
     PropertyDefinitionInterface,
 };
-use php2rust_phpcr::version::OnParentVersionAction;
-use php2rust_phpcr::{NamespaceRegistryInterface, PropertyType};
+use php2rs_phpcr_phpcr::version::OnParentVersionAction;
+use php2rs_phpcr_phpcr::{NamespaceRegistryInterface, PropertyType};
 
 /// Writes node types, and the namespaces that they use, as a CND text of
 /// JCR 2.0.

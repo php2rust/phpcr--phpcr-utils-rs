@@ -1,6 +1,6 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/CND/Parser/AbstractParser.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::cnd::exception::ParserException;
 use crate::cnd::scanner::{GenericToken, Token, TokenQueue};

@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 use std::{fmt, mem};
 
-use php_value::Thrown;
-use php2rust_phpcr::{ExceptionClass, Item, ItemVisitorInterface, RepositoryException};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::{ExceptionClass, Item, ItemVisitorInterface, RepositoryException};
 
 use crate::TreeWalkerVisitor;
 

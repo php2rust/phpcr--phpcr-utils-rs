@@ -2,9 +2,9 @@
 
 use std::mem;
 
-use php_value::Thrown;
-use php2rust_phpcr::ExceptionClass;
-use php2rust_phpcr::query::InvalidQueryException;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::ExceptionClass;
+use php2rs_phpcr_phpcr::query::InvalidQueryException;
 
 /// Divides an SQL2 query into tokens.
 #[derive(Debug, Clone)]

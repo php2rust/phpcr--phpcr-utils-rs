@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
-use php_value::numeric::int_cast;
-use php_value::{PhpString, Value};
-use php2rust_phpcr::query::QueryResultInterface;
+use php2rs_compatibility_tools::value::numeric::int_cast;
+use php2rs_compatibility_tools::value::{PhpString, Value};
+use php2rs_phpcr_phpcr::query::QueryResultInterface;
 use symfony_console::command::command::{Command, CommandHandler};
 use symfony_console::exception::{ConsoleError, Result};
 use symfony_console::input::input::Input;

@@ -2,8 +2,8 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/QOM/Sql2ScannerTest.php
 
-use php2rust_phpcr::query::InvalidQueryException;
-use php2rust_phpcr_utils::qom::Sql2Scanner;
+use php2rs_phpcr_phpcr::query::InvalidQueryException;
+use php2rs_phpcr_phpcr_utils::qom::Sql2Scanner;
 
 use crate::support::throws;
 

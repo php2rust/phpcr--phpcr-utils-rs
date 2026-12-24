@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Helper/TreeDumper/ConsoleDumperNodeVisitor.php
 
-use php_value::Thrown;
-use php2rust_phpcr::{Item, ItemVisitorInterface};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::{Item, ItemVisitorInterface};
 
 use super::{ConsoleDumperItemVisitor, SharedOutput};
 use crate::TreeWalkerVisitor;

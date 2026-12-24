@@ -4,10 +4,10 @@
 
 use std::sync::Arc;
 
-use php2rust_phpcr_utils::cnd::reader::FileReader;
-use php2rust_phpcr_utils::cnd::scanner::context::DefaultScannerContext;
-use php2rust_phpcr_utils::cnd::scanner::token_filter::{NoNewlinesFilter, NoWhitespacesFilter};
-use php2rust_phpcr_utils::cnd::scanner::{GenericScanner, GenericToken as Token, TokenQueue};
+use php2rs_phpcr_phpcr_utils::cnd::reader::FileReader;
+use php2rs_phpcr_phpcr_utils::cnd::scanner::context::DefaultScannerContext;
+use php2rs_phpcr_phpcr_utils::cnd::scanner::token_filter::{NoNewlinesFilter, NoWhitespacesFilter};
+use php2rs_phpcr_phpcr_utils::cnd::scanner::{GenericScanner, GenericToken as Token, TokenQueue};
 
 const FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/cnd/TestFile.php");
 

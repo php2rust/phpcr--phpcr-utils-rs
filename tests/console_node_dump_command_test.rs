@@ -5,16 +5,16 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use php_value::{Thrown, Value};
-use php2rust_phpcr::mocks::MockNode;
-use php2rust_phpcr::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::mocks::MockNode;
+use php2rs_phpcr_phpcr::{
     ExceptionClass, Item, ItemNotFoundException, ItemVisitorInterface, named_items,
 };
-use php2rust_phpcr_utils::console::command::NodeDumpCommand;
-use php2rust_phpcr_utils::console::helper::{
+use php2rs_phpcr_phpcr_utils::console::command::NodeDumpCommand;
+use php2rs_phpcr_phpcr_utils::console::helper::{
     DumperOptions, PhpcrConsoleDumperHelper, PhpcrConsoleDumperHelperOverrides,
 };
-use php2rust_phpcr_utils::{TreeWalker, TreeWalkerVisitor, UUIDHelper};
+use php2rs_phpcr_phpcr_utils::{TreeWalker, TreeWalkerVisitor, UUIDHelper};
 use symfony_console::output::output::OutputInterface;
 
 use crate::console_support::{Mocks, execute_command, execute_command_error};

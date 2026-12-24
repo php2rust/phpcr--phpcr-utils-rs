@@ -7,9 +7,9 @@ converters between SQL2 and the query object model, and the commands for
 others. Unofficial, not affiliated with or endorsed by the PHPCR project.
 
 ```rust
-use php_value::{Thrown, Value};
-use php2rust_phpcr::PropertyType;
-use php2rust_phpcr_utils::{PathHelper, ValueConverter};
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_phpcr_phpcr::PropertyType;
+use php2rs_phpcr_phpcr_utils::{PathHelper, ValueConverter};
 
 fn example() -> Result<(), Thrown> {
     assert_eq!(PathHelper::get_parent_path("/cms/news")?, "/cms");

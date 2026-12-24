@@ -993,56 +993,71 @@ dependencies = [
 ]
 
 [[package]]
-name = "php2rust-date"
+name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "jiff 1.1.1",
- "php2rust-value",
-]
-
-[[package]]
-name = "php2rust-intl"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
-dependencies = [
+ "fancy-regex",
+ "getrandom",
  "icu_collator",
  "icu_locale_core",
  "icu_normalizer",
  "icu_properties",
  "idna",
- "php2rust-value",
+ "jiff 1.1.1",
+ "serde_json",
 ]
 
 [[package]]
-name = "php2rust-phpcr"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/phpcr--phpcr-rs?branch=main#ca9e7fa9307e046d294f08ab52544edb799da75e"
+name = "php2rs-phpcr-phpcr"
+version = "0.1.0+2.1.14"
+source = "git+https://github.com/php2rust/phpcr--phpcr-rs?branch=main#10f1019d94026f5e2242030587a27dc244e588db"
 dependencies = [
  "mockall",
- "php2rust-date",
- "php2rust-value",
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rs-phpcr-phpcr-utils"
+version = "0.1.0+2.0.3"
+dependencies = [
+ "mockall",
+ "php2rs-compatibility-tools",
+ "php2rs-phpcr-phpcr",
+ "php2rust-symfony-console",
+ "serde_json",
+ "uuid",
+]
+
+[[package]]
+name = "php2rust-date"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "php2rs-compatibility-tools",
+]
+
+[[package]]
+name = "php2rust-intl"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+dependencies = [
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
 name = "php2rust-phpcr-utils"
 version = "0.1.0"
 dependencies = [
- "mockall",
- "php2rust-date",
- "php2rust-phpcr",
- "php2rust-symfony-console",
- "php2rust-value",
- "serde_json",
- "uuid",
+ "php2rs-phpcr-phpcr-utils",
 ]
 
 [[package]]
 name = "php2rust-regex"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "fancy-regex",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]
@@ -1077,11 +1092,9 @@ source = "git+https://github.com/php2rust/symfony--symfony-rs?branch=main#e716ed
 [[package]]
 name = "php2rust-value"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#4dcfa4a5dea6deb735edb331e3dd06ea6981c317"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
 dependencies = [
- "getrandom",
- "jiff 1.1.1",
- "serde_json",
+ "php2rs-compatibility-tools",
 ]
 
 [[package]]

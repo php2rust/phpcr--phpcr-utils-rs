@@ -2,8 +2,8 @@
 
 use std::borrow::Cow;
 
-use php_value::Thrown;
-use php2rust_phpcr::query::qom::query_object_model_constants_interface as constants;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::query::qom::query_object_model_constants_interface as constants;
 
 use super::BaseSqlGenerator;
 use crate::ValueConverter;

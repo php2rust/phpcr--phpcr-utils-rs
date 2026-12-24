@@ -1,6 +1,6 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Command/BaseNodeManipulationCommand.php
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
 use symfony_console::command::command::Command;
 use symfony_console::exception::Result;
 use symfony_console::input::input_option::{VALUE_IS_ARRAY, VALUE_REQUIRED};

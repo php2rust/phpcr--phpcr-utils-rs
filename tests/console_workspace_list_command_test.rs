@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/Console/Command/WorkspaceListCommandTest.php
 
-use php2rust_phpcr_utils::console::command::WorkspaceListCommand;
+use php2rs_phpcr_phpcr_utils::console::command::WorkspaceListCommand;
 
 use crate::console_support::{Mocks, ONCE, execute_command};
 use crate::support::strings;

@@ -5,14 +5,14 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
-use php_value::{PhpArray, Value};
-use php2rust_phpcr::mocks::{
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_phpcr_phpcr::mocks::{
     MockNode, MockQueryManager, MockQueryResult, MockRepository, MockRow, MockSession,
     MockWorkspace,
 };
-use php2rust_phpcr::query::{QueryResultInterface, RowInterface};
-use php2rust_phpcr::{NodeInterface, SessionInterface, items};
-use php2rust_phpcr_utils::console::helper::{PhpcrConsoleDumperHelper, PhpcrHelper};
+use php2rs_phpcr_phpcr::query::{QueryResultInterface, RowInterface};
+use php2rs_phpcr_phpcr::{NodeInterface, SessionInterface, items};
+use php2rs_phpcr_phpcr_utils::console::helper::{PhpcrConsoleDumperHelper, PhpcrHelper};
 use symfony_console::application::Application;
 use symfony_console::command::command::Command;
 use symfony_console::exception::{ConsoleError, Result};

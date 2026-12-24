@@ -1,7 +1,7 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/Console/Helper/TreeDumper/SystemNodeFilter.php
 
-use php_value::Thrown;
-use php2rust_phpcr::ItemInterface;
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_phpcr_phpcr::ItemInterface;
 
 use crate::{NodeHelper, TreeWalkerFilterInterface};
 

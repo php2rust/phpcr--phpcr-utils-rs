@@ -2,7 +2,7 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/CND/Scanner/TokenTest.php
 
-use php2rust_phpcr_utils::cnd::scanner::Token;
+use php2rs_phpcr_phpcr_utils::cnd::scanner::Token;
 
 /// `setUp()`.
 fn token() -> Token {

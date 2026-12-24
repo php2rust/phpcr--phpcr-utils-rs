@@ -1,6 +1,6 @@
 //! Upstream: phpcr/phpcr-utils src/PHPCR/Util/CND/Scanner/GenericScanner.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use super::context::ScannerContext;
 use super::{AbstractScanner, GenericToken, TokenQueue};

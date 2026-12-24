@@ -2,8 +2,8 @@
 //!
 //! Upstream: phpcr/phpcr-utils tests/PHPCR/Tests/Util/Console/Command/NodeMoveCommandTest.php
 
-use php_value::Value;
-use php2rust_phpcr_utils::console::command::NodeMoveCommand;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_phpcr_phpcr_utils::console::command::NodeMoveCommand;
 
 use crate::console_support::{Mocks, execute_command};
 

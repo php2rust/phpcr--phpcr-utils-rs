@@ -6,23 +6,23 @@
 use std::collections::BTreeSet;
 use std::sync::{Arc, LazyLock};
 
-use php_value::datetime::DateTime;
-use php_value::stream::stream_get_contents;
-use php_value::vectors::{Outcome, decode, outcome};
-use php_value::{PhpArray, Thrown, Value};
-use php2rust_phpcr::mocks::MockNamespaceRegistry;
-use php2rust_phpcr::node_type::{ItemDefinitionInterface, NodeTypeDefinitionInterface};
-use php2rust_phpcr::{Item, PropertyType};
-use php2rust_phpcr_utils::cnd::parser::CndParser;
-use php2rust_phpcr_utils::cnd::reader::BufferReader;
-use php2rust_phpcr_utils::cnd::scanner::GenericScanner;
-use php2rust_phpcr_utils::cnd::scanner::context::DefaultScannerContext;
-use php2rust_phpcr_utils::cnd::writer::CndWriter;
-use php2rust_phpcr_utils::qom::{
+use php2rs_compatibility_tools::value::datetime::DateTime;
+use php2rs_compatibility_tools::value::stream::stream_get_contents;
+use php2rs_compatibility_tools::value::vectors::{Outcome, decode, outcome};
+use php2rs_compatibility_tools::value::{PhpArray, Thrown, Value};
+use php2rs_phpcr_phpcr::mocks::MockNamespaceRegistry;
+use php2rs_phpcr_phpcr::node_type::{ItemDefinitionInterface, NodeTypeDefinitionInterface};
+use php2rs_phpcr_phpcr::{Item, PropertyType};
+use php2rs_phpcr_phpcr_utils::cnd::parser::CndParser;
+use php2rs_phpcr_phpcr_utils::cnd::reader::BufferReader;
+use php2rs_phpcr_phpcr_utils::cnd::scanner::GenericScanner;
+use php2rs_phpcr_phpcr_utils::cnd::scanner::context::DefaultScannerContext;
+use php2rs_phpcr_phpcr_utils::cnd::writer::CndWriter;
+use php2rs_phpcr_phpcr_utils::qom::{
     BaseQomToSqlQueryConverter, BaseSqlGenerator, QomToSql1QueryConverter, QomToSql2QueryConverter,
     Sql1Generator, Sql2Generator, Sql2Scanner, Sql2ToQomQueryConverter,
 };
-use php2rust_phpcr_utils::{
+use php2rs_phpcr_phpcr_utils::{
     NodeHelper, PathHelper, Traversal, TraversingItemVisitor, TraversingItemVisitorHooks,
     UUIDHelper, ValueConverter,
 };
