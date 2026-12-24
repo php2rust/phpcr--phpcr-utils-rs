@@ -1,0 +1,4 @@
+# Upstream packages, checked out at upstream/<package> by
+# scripts/fetch-upstream.sh.
+# package	version	reference	repository
+phpcr/phpcr-utils	2.0.3	7da1c5011e9df65e991eceae7b5e09cbf82158a4	https://github.com/phpcr/phpcr-utils.git
